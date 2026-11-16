@@ -5,6 +5,7 @@ import yfinance as yf
 # descargar precios desde yahoo finance
 tickers = ['IVV', 'ILF', 'SOXX'] # SP500, LATAM, SEMICONDUCTORES
 df_prices = yf.download(tickers,start='2024-01-01' , end='2026-09-30')['Close']
+df_prices = df_prices [tickers]
 vector_w = [0.5, 0.3, 0.2]
 vector_w = np.array(vector_w).reshape(-1,1)
 
@@ -44,3 +45,4 @@ print(f'La media anual del portafolio es: {mu_anual*100:.04}%')
 var_95 = mu_anual - 1.64*volatilidad_anual
 print(f'La VaR anual del portafolio es: {var_95*100:.04}%')
 
+# FIRMA: Xoxd3lPFqnf4EBJ3bl6GBO8ojb9yYNlGPf0z7X0R9tChPf6dMYjThnKHmTG-YPHf-OiFIXYlUuLmgpXIC5bKoFv7RiOKzxmav_bEKfU-LWZ-DctbGQ==
